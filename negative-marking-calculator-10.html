@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Negative Marking Calculator – PYQs Made Easy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --brand:       #e65c00;
+      --brand-light: #ff8533;
+      --accent:      #1a3a6b;
+      --accent-light:#2557a7;
+      --bg:          #f5f0eb;
+      --card:        #ffffff;
+      --text:        #1e1e1e;
+      --muted:       #6b6b6b;
+      --border:      #e0d8cf;
+      --shadow:      0 4px 24px rgba(230,92,0,0.10);
+      --radius:      16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      padding: 22px 20px 42px;
+      text-align: center;
+      position: relative;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 28px;
+      background: var(--bg);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .brand-logo { display: inline-flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 48px; height: 48px;
+      background: var(--brand);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 3px 12px rgba(230,92,0,0.4);
+      flex-shrink: 0;
+    }
+    .brand-text { text-align: left; }
+    .brand-name { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.4rem; color: #fff; line-height: 1.1; }
+    .brand-tagline { font-size: 0.73rem; color: rgba(255,255,255,0.78); font-weight: 600; letter-spacing: 0.03em; }
+    .tg-banner {
+      width: calc(100% - 32px); max-width: 520px;
+      margin: 18px auto 0;
+      background: linear-gradient(135deg, #0077b5, #0088cc);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(0,136,204,0.25);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .tg-banner:hover { transform: translateY(-2px); box-shadow: 0 7px 24px rgba(0,136,204,0.35); }
+    .tg-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tg-text strong { display: block; color: #fff; font-size: 0.9rem; font-weight: 700; }
+    .tg-text span   { color: rgba(255,255,255,0.82); font-size: 0.75rem; line-height: 1.4; }
+    .tg-arrow       { margin-left: auto; color: rgba(255,255,255,0.75); font-size: 1.3rem; flex-shrink: 0; }
+    main { width: calc(100% - 32px); max-width: 520px; margin: 20px auto 30px; }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 22px 22px; border: 1px solid var(--border); }
+    .card-title { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.2rem; color: var(--accent); margin-bottom: 3px; display: flex; align-items: center; gap: 8px; }
+    .card-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    input[type="number"] {
+      width: 100%; padding: 11px 14px;
+      border: 1.8px solid var(--border); border-radius: 10px;
+      font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 600;
+      color: var(--text); background: #faf8f5;
+      transition: border-color 0.18s, box-shadow 0.18s; outline: none;
+    }
+    input[type="number"]:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(230,92,0,0.12); background: #fff; }
+    select {
+      width: 100%; padding: 11px 38px 11px 14px;
+      border: 1.8px solid var(--border); border-radius: 10px;
+      font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 600;
+      color: var(--text); background-color: #faf8f5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e65c00' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+      cursor: pointer; outline: none;
+      -webkit-appearance: none; -moz-appearance: none; appearance: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(230,92,0,0.12); background-color: #fff; }
+    .hint { font-size: 0.72rem; color: var(--brand); margin-top: 4px; font-weight: 600; min-height: 16px; }
+    .divider { height: 1px; background: var(--border); margin: 18px 0; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn {
+      padding: 13px; border: none; border-radius: 10px;
+      font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-calc { background: linear-gradient(135deg, var(--brand), var(--brand-light)); color: #fff; box-shadow: 0 4px 16px rgba(230,92,0,0.35); }
+    .btn-calc:hover { filter: brightness(1.06); box-shadow: 0 6px 20px rgba(230,92,0,0.45); }
+    .btn-clear { background: #f0eae4; color: var(--muted); border: 1.8px solid var(--border); }
+    .btn-clear:hover { background: #e8e0d8; }
+    .result-card {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      border-radius: var(--radius); padding: 22px 20px 18px;
+      margin-top: 18px; display: none;
+      animation: slideUp 0.35s cubic-bezier(.22,1,.36,1);
+      position: relative; overflow: hidden;
+    }
+    .result-card::before { content: '📊'; position: absolute; right: 16px; top: 10px; font-size: 3.5rem; opacity: 0.1; pointer-events: none; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .result-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; color: rgba(255,255,255,0.65); text-transform: uppercase; margin-bottom: 2px; }
+    .result-score { font-family: 'Baloo 2', cursive; font-size: 3rem; font-weight: 800; color: #fff; line-height: 1; }
+    .result-score .out-of { font-size: 1.2rem; opacity: 0.65; font-weight: 600; }
+    .result-meta { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 6px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .stat-box { background: rgba(255,255,255,0.13); border-radius: 10px; padding: 10px 6px; text-align: center; }
+    .stat-val { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.2rem; color: #fff; }
+    .stat-lbl { font-size: 0.62rem; color: rgba(255,255,255,0.62); font-weight: 600; letter-spacing: 0.02em; margin-top: 2px; }
+    .verdict { margin-top: 12px; background: rgba(255,255,255,0.13); border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; color: rgba(255,255,255,0.92); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .btn-download { margin-top: 12px; width: 100%; padding: 12px; background: rgba(255,255,255,0.16); border: 1.5px solid rgba(255,255,255,0.32); border-radius: 10px; font-family: 'Baloo 2', cursive; font-size: 0.95rem; font-weight: 700; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.18s; }
+    .btn-download:hover { background: rgba(255,255,255,0.24); }
+    footer { text-align: center; padding: 16px 16px 28px; font-size: 0.75rem; color: var(--muted); }
+    footer a { color: var(--brand); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    /* ── NAME MODAL ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #fff; border-radius: var(--radius); padding: 28px 24px 22px; width: 100%; max-width: 360px; box-shadow: 0 12px 48px rgba(0,0,0,0.22); animation: slideUp 0.28s cubic-bezier(.22,1,.36,1); }
+    .modal-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--brand), var(--brand-light)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 14px; }
+    .modal-title { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.1rem; color: var(--accent); text-align: center; margin-bottom: 4px; }
+    .modal-sub { font-size: 0.78rem; color: var(--muted); text-align: center; margin-bottom: 18px; }
+    .modal input[type="text"] { width: 100%; padding: 11px 14px; border: 1.8px solid var(--border); border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--text); background: #faf8f5; outline: none; transition: border-color 0.18s, box-shadow 0.18s; margin-bottom: 14px; }
+    .modal input[type="text"]:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(230,92,0,0.12); background: #fff; }
+    .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-btn-skip { padding: 11px; border: 1.8px solid var(--border); border-radius: 10px; background: #f0eae4; color: var(--muted); font-family: 'Baloo 2', cursive; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .modal-btn-skip:hover { background: #e8e0d8; }
+    .modal-btn-go { padding: 11px; border: none; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-light)); color: #fff; font-family: 'Baloo 2', cursive; font-size: 0.92rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 12px rgba(230,92,0,0.3); }
+    .modal-btn-go:hover { filter: brightness(1.06); }
+    @media (max-width: 380px) { .result-score { font-size: 2.4rem; } .stats-grid { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-logo">
+    <div class="logo-icon">📚</div>
+    <div class="brand-text">
+      <div class="brand-name">PYQs Made Easy</div>
+      <div class="brand-tagline">KEA and KPSC Previous Year Papers</div>
+    </div>
+  </div>
+</header>
+
+<a class="tg-banner" href="https://t.me/PYQs_Made_Easy" target="_blank" rel="noopener">
+  <div class="tg-icon">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="tg-text">
+    <strong>Join Our Telegram Channel</strong>
+    <span>PYQs of KEA and KPSC in online test format</span>
+    <span>Languages: both English and Kannada</span>
+  </div>
+  <div class="tg-arrow">›</div>
+</a>
+
+<main>
+  <div class="card">
+    <div class="card-title">🧮 Negative Marking Calculator</div>
+    <div class="card-sub">Enter your exam details below to get your exact score instantly</div>
+
+    <div class="field">
+      <label>📋 Total Questions in Paper</label>
+      <input type="number" id="totalQ" placeholder="e.g. 100" min="0"/>
+    </div>
+    <div class="field">
+      <label>⭐ Maximum Marks</label>
+      <input type="number" id="maxMarks" placeholder="e.g. 100" min="0"/>
+    </div>
+    <div class="field">
+      <label>🔢 Marks per Question</label>
+      <input type="number" id="marksPerQ" placeholder="Auto-calculated or enter manually" min="0" step="any"/>
+      <div class="hint" id="mpqHint"></div>
+    </div>
+    <div class="field">
+      <label>✏️ Total Questions Attempted</label>
+      <input type="number" id="attempted" placeholder="e.g. 85" min="0"/>
+    </div>
+    <div class="field">
+      <label>❌ Number of Wrong Answers</label>
+      <input type="number" id="wrong" placeholder="e.g. 20" min="0"/>
+    </div>
+    <div class="field">
+      <label>⚖️ Negative Marking Ratio</label>
+      <select id="negRatio">
+        <option value="1">1 / 1 — Full mark deducted</option>
+        <option value="0.5">1 / 2 — Half mark deducted</option>
+        <option value="0.3333">1 / 3 — One-third mark deducted</option>
+        <option value="0.25" selected>1 / 4 — Quarter mark deducted</option>
+        <option value="0.2">1 / 5 — One-fifth mark deducted</option>
+        <option value="0.1667">1 / 6 — One-sixth mark deducted</option>
+        <option value="0.1429">1 / 7 — One-seventh mark deducted</option>
+        <option value="0">No Negative Marking</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-calc" id="btnCalc">🧮 Calculate</button>
+      <button class="btn btn-clear" id="btnClear">🗑 Clear</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-label">Your Final Score</div>
+      <div class="result-score" id="scoreDisplay">—</div>
+      <div class="result-meta" id="resultMeta"></div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="sCorrect">—</div><div class="stat-lbl">✅ Correct</div></div>
+        <div class="stat-box"><div class="stat-val" id="sWrong">—</div><div class="stat-lbl">❌ Wrong</div></div>
+        <div class="stat-box"><div class="stat-val" id="sSkipped">—</div><div class="stat-lbl">⏭ Skipped</div></div>
+        <div class="stat-box"><div class="stat-val" id="sGross">—</div><div class="stat-lbl">➕ Gross Score</div></div>
+        <div class="stat-box"><div class="stat-val" id="sPenalty">—</div><div class="stat-lbl">➖ Penalty</div></div>
+        <div class="stat-box"><div class="stat-val" id="sPercent">—</div><div class="stat-lbl">📊 Percentage</div></div>
+      </div>
+      <div class="verdict" id="verdictBox"></div>
+      <button class="btn-download" id="btnDownload">⬇️ Download PDF Report</button>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="nameModal">
+  <div class="modal">
+    <div class="modal-icon">📄</div>
+    <div class="modal-title">Add Details to Report?</div>
+    <div class="modal-sub">These will appear on the downloaded PDF score report</div>
+    <input type="text" id="candidateName" placeholder="Enter your name (optional)" maxlength="60"/>
+    <input type="text" id="examName" placeholder="Enter exam name (optional)" maxlength="80" style="margin-top:-4px"/>
+    <div class="modal-btns">
+      <button class="modal-btn-skip" id="btnSkipName">Skip</button>
+      <button class="modal-btn-go" id="btnConfirmName">⬇️ Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © <a href="https://t.me/PYQs_Made_Easy" target="_blank">PYQs Made Easy</a> — Your Smart Study Partner
+</footer>
+
+<script>
+(function() {
+
+  /* ── HELPERS ── */
+  function g(id) { return document.getElementById(id); }
+  function gv(id) { return parseFloat(g(id).value); }
+  function fmt(n) {
+    // Preserve exact value — avoid floating point noise beyond 6 sig digits
+    var s = parseFloat(n.toPrecision(10)).toString();
+    return s;
+  }
+
+  /* ── AUTO-FILL ── */
+  function autoFill() {
+    var tq = gv('totalQ'), mm = gv('maxMarks');
+    if (tq > 0 && mm > 0 && !isNaN(tq) && !isNaN(mm)) {
+      g('marksPerQ').value = parseFloat((mm / tq).toFixed(6));
+      g('mpqHint').textContent = '\u2713 Auto-calculated from Total Questions & Max Marks';
+    } else {
+      g('mpqHint').textContent = '';
+    }
+  }
+
+  function onMpqChange() {
+    var tq = gv('totalQ'), mpq = gv('marksPerQ');
+    if (tq > 0 && mpq > 0 && !isNaN(tq) && !isNaN(mpq)) {
+      g('maxMarks').value = parseFloat((tq * mpq).toFixed(4));
+      g('mpqHint').textContent = '\u2713 Max Marks updated';
+    } else {
+      g('mpqHint').textContent = '';
+    }
+  }
+
+  g('totalQ').addEventListener('input', autoFill);
+  g('maxMarks').addEventListener('input', autoFill);
+  g('marksPerQ').addEventListener('input', onMpqChange);
+
+  /* ── CALCULATE ── */
+  function doCalculate() {
+    var tq = gv('totalQ'), mm = gv('maxMarks'), mpq = gv('marksPerQ');
+    var att = gv('attempted'), wr = gv('wrong');
+    var ratio = parseFloat(g('negRatio').value);
+
+    var marksPerQ;
+    if (!isNaN(mpq) && mpq > 0) {
+      marksPerQ = mpq;
+    } else if (!isNaN(tq) && tq > 0 && !isNaN(mm) && mm > 0) {
+      marksPerQ = mm / tq;
+    } else {
+      alert('\u26A0\uFE0F Please enter either:\n\u2022 Total Questions + Maximum Marks\n\u2022 Marks per Question');
+      return;
+    }
+    if (isNaN(att) || att < 0) { alert('\u26A0\uFE0F Please enter the number of questions attempted.'); return; }
+    if (isNaN(wr) || wr < 0)   { alert('\u26A0\uFE0F Please enter the number of wrong answers (enter 0 if none).'); return; }
+    if (!isNaN(tq) && tq > 0 && att > tq) { alert('\u26A0\uFE0F Attempted cannot exceed Total Questions.'); return; }
+    if (wr > att) { alert('\u26A0\uFE0F Wrong answers cannot exceed Attempted questions.'); return; }
+
+    if (isNaN(mm) || mm <= 0) { if (!isNaN(tq) && tq > 0) mm = tq * marksPerQ; }
+
+    var correct = att - wr;
+    var skipped = (!isNaN(tq) && tq > 0) ? (tq - att) : null;
+    var gross   = correct * marksPerQ;
+    var penalty = wr * marksPerQ * ratio;
+    var score   = gross - penalty;
+    var pct     = (!isNaN(mm) && mm > 0) ? ((score / mm) * 100) : null;
+
+    var scoreHtml = fmt(score);
+    if (!isNaN(mm) && mm > 0) scoreHtml += '<span class="out-of"> / ' + fmt(mm) + '</span>';
+    g('scoreDisplay').innerHTML = scoreHtml;
+
+    var mp = ['Marks/Q: ' + fmt(marksPerQ)];
+    if (ratio > 0) mp.push('Deduction/Wrong: ' + fmt(marksPerQ * ratio));
+    g('resultMeta').textContent = mp.join('  \u00B7  ');
+
+    g('sCorrect').textContent = correct;
+    g('sWrong').textContent   = wr;
+    g('sSkipped').textContent = skipped !== null ? skipped : '\u2014';
+    g('sGross').textContent   = fmt(gross);
+    g('sPenalty').textContent = ratio > 0 ? ('\u2212' + fmt(penalty)) : '0';
+    g('sPercent').textContent = pct !== null ? (pct.toFixed(1) + '%') : '\u2014';
+
+    var em, ms;
+    var p = pct !== null ? pct : null;
+    if (score < 0)       { em = '\uD83D\uDE1F'; ms = 'Negative score \u2014 attempt only when confident!'; }
+    else if (p === null) { em = '\u2705';        ms = 'Score calculated! Enter Max Marks to see percentage.'; }
+    else if (p >= 90)    { em = '\uD83C\uDFC6'; ms = 'Outstanding! Excellent performance!'; }
+    else if (p >= 75)    { em = '\uD83C\uDF1F'; ms = 'Very Good! Strong performance!'; }
+    else if (p >= 60)    { em = '\uD83D\uDC4D'; ms = 'Good! Keep practising with PYQs!'; }
+    else if (p >= 45)    { em = '\uD83D\uDCAA'; ms = 'Average \u2014 more PYQ practice needed!'; }
+    else                 { em = '\uD83D\uDCD6'; ms = 'Keep revising \u2014 use PYQs Made Easy!'; }
+    g('verdictBox').innerHTML = '<span style="font-size:1.3rem">' + em + '</span> ' + ms;
+
+    var rc = g('resultCard');
+    rc.style.display = 'block';
+    rc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  g('btnCalc').addEventListener('click', doCalculate);
+
+  /* ── CLEAR ── */
+  function doClear() {
+    ['totalQ','maxMarks','marksPerQ','attempted','wrong'].forEach(function(id) { g(id).value = ''; });
+    g('negRatio').value = '0.25';
+    g('mpqHint').textContent = '';
+    g('resultCard').style.display = 'none';
+  }
+
+  g('btnClear').addEventListener('click', doClear);
+
+  /* ── DOWNLOAD MODAL ── */
+  function showModal() {
+    g('candidateName').value = '';
+    g('examName').value = '';
+    g('nameModal').classList.add('show');
+    setTimeout(function() { g('candidateName').focus(); }, 100);
+  }
+
+  function hideModal() { g('nameModal').classList.remove('show'); }
+
+  g('btnDownload').addEventListener('click', showModal);
+
+  g('nameModal').addEventListener('click', function(e) {
+    if (e.target === this) hideModal();
+  });
+
+  g('btnSkipName').addEventListener('click', function() {
+    hideModal();
+    buildAndDownload('', '');
+  });
+
+  g('btnConfirmName').addEventListener('click', function() {
+    hideModal();
+    buildAndDownload(g('candidateName').value.trim(), g('examName').value.trim());
+  });
+
+  g('candidateName').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { g('examName').focus(); }
+  });
+  g('examName').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { hideModal(); buildAndDownload(g('candidateName').value.trim(), g('examName').value.trim()); }
+  });
+
+  /* ── BUILD & DOWNLOAD (PDF via print) ── */
+  function buildAndDownload(name, examName) {
+    var tq  = g('totalQ').value || '\u2014';
+    var mm  = g('maxMarks').value || '\u2014';
+    var mpq = g('marksPerQ').value || '\u2014';
+    var att = g('attempted').value || '\u2014';
+    var wr  = g('wrong').value || '\u2014';
+    var rs  = g('negRatio');
+    var rt  = rs.options[rs.selectedIndex].text.split('\u2014')[0].trim();
+    var sd  = g('scoreDisplay').innerText;
+    var cor = g('sCorrect').textContent;
+    var sk  = g('sSkipped').textContent;
+    var gr  = g('sGross').textContent;
+    var pen = g('sPenalty').textContent;
+    var pct = g('sPercent').textContent;
+    var vrd = g('verdictBox').innerText;
+    var now = new Date().toLocaleString('en-IN');
+
+    var nRow  = name     ? '<div class="row"><span>Candidate Name</span><b>' + name + '</b></div>' : '';
+    var enRow = examName ? '<div class="row"><span>Exam Name</span><b>' + examName + '</b></div>' : '';
+    var nTag  = name     ? '<p style="font-size:0.85rem;opacity:0.88;margin-top:4px;font-weight:700">\uD83D\uDC64 ' + name + '</p>' : '';
+    var enTag = examName ? '<p style="font-size:0.82rem;opacity:0.80;margin-top:2px;font-weight:600">\uD83D\uDCDD ' + examName + '</p>' : '';
+
+    var h = '<!DOCTYPE html><html><head><meta charset="UTF-8"/>'
+      + '<title>Score Report \u2013 PYQs Made Easy</title>'
+      + '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>'
+      + '<style>'
+      + '@page{size:A4 portrait;margin:8mm 10mm}'
+      + '*{box-sizing:border-box;margin:0;padding:0}'
+      + 'html,body{width:100%;height:100%;font-family:Nunito,sans-serif;background:#f5f0eb;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '.wrap{width:100%;max-width:540px;margin:0 auto;padding:8px 10px}'
+      + '.hdr{background:linear-gradient(135deg,#1a3a6b,#2557a7);color:#fff;border-radius:10px;padding:10px 14px;text-align:center;margin-bottom:8px}'
+      + '.hdr h1{font-family:"Baloo 2",cursive;font-size:1.15rem;margin:0}.hdr p{font-size:0.68rem;opacity:0.75;margin-top:2px}'
+      + '.sbox{background:linear-gradient(135deg,#1a3a6b,#2557a7);border-radius:10px;padding:10px 14px;color:#fff;text-align:center;margin-bottom:8px}'
+      + '.snum{font-family:"Baloo 2",cursive;font-size:2.2rem;font-weight:800;line-height:1}.slbl{font-size:0.65rem;opacity:0.65;letter-spacing:0.07em}'
+      + '.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}'
+      + '.cell{background:#fff;border-radius:8px;padding:7px 6px;border:1px solid #e0d8cf;text-align:center}'
+      + '.cv{font-family:"Baloo 2",cursive;font-size:1.05rem;font-weight:700;color:#1a3a6b}'
+      + '.cl{font-size:0.62rem;color:#888;font-weight:600;margin-top:1px}'
+      + '.info{background:#fff;border-radius:8px;padding:8px 12px;border:1px solid #e0d8cf;margin-bottom:8px;font-size:0.78rem}'
+      + '.info h3{font-family:"Baloo 2",cursive;color:#1a3a6b;margin-bottom:5px;font-size:0.85rem}'
+      + '.row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #f0ebe5}'
+      + '.row:last-child{border:none}.vrd{background:#f0ebe5;border-radius:8px;padding:7px 12px;font-size:0.78rem;font-weight:600;margin-bottom:8px}'
+      + '.foot{text-align:center;font-size:0.66rem;color:#888}.foot a{color:#e65c00;text-decoration:none;font-weight:700}'
+      + '@media print{html,body{background:#f5f0eb!important}}'
+      + '</style></head><body><div class="wrap">'
+      + '<div class="hdr"><h1>\uD83D\uDCDA PYQs Made Easy</h1>'
+      + '<p>Negative Marking Calculator \u00B7 Score Report</p>' + nTag + enTag
+      + '<p style="font-size:0.65rem;opacity:0.55;margin-top:2px">' + now + '</p></div>'
+      + '<div class="sbox"><div class="slbl">FINAL SCORE</div><div class="snum">' + sd + '</div>'
+      + '<div style="font-size:0.78rem;opacity:0.75;margin-top:4px">' + pct + ' &nbsp;|&nbsp; ' + vrd + '</div></div>'
+      + '<div class="grid">'
+      + '<div class="cell"><div class="cv">\u2705 ' + cor + '</div><div class="cl">Correct</div></div>'
+      + '<div class="cell"><div class="cv">\u274C ' + wr + '</div><div class="cl">Wrong</div></div>'
+      + '<div class="cell"><div class="cv">\u23ED ' + sk + '</div><div class="cl">Skipped</div></div>'
+      + '<div class="cell"><div class="cv">\u2796 ' + pen + '</div><div class="cl">Penalty</div></div>'
+      + '<div class="cell"><div class="cv">\u2795 ' + gr + '</div><div class="cl">Gross Score</div></div>'
+      + '<div class="cell"><div class="cv">\uD83D\uDCCA ' + pct + '</div><div class="cl">Percentage</div></div>'
+      + '</div><div class="info"><h3>\uD83D\uDCCB Exam Details</h3>' + nRow + enRow
+      + '<div class="row"><span>Total Questions</span><b>' + tq + '</b></div>'
+      + '<div class="row"><span>Maximum Marks</span><b>' + mm + '</b></div>'
+      + '<div class="row"><span>Marks per Question</span><b>' + mpq + '</b></div>'
+      + '<div class="row"><span>Attempted</span><b>' + att + '</b></div>'
+      + '<div class="row"><span>Wrong</span><b>' + wr + '</b></div>'
+      + '<div class="row"><span>Negative Ratio</span><b>' + rt + '</b></div>'
+      + '</div><div class="vrd">' + vrd + '</div>'
+      + '<div class="foot">Generated by <a href="https://t.me/PYQs_Made_Easy">PYQs Made Easy</a>'
+      + ' &nbsp;\u00B7&nbsp; KEA and KPSC Previous Year Papers<br/>'
+      + '<a href="https://t.me/PYQs_Made_Easy">t.me/PYQs_Made_Easy</a></div>'
+      + '</div>'
+      + '<script>'
+      + 'window.onload = function() {'
+      + '  setTimeout(function() { window.print(); }, 600);'
+      + '};'
+      + '<\/script>'
+      + '</body></html>';
+
+    var printWin = window.open('', '_blank', 'width=600,height=800');
+    if (printWin) {
+      printWin.document.write(h);
+      printWin.document.close();
+    } else {
+      alert('\u26A0\uFE0F Popup blocked! Please allow popups for this page and try again.');
+    }
+  }
+
+  /* ── ENTER KEY ── */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !g('nameModal').classList.contains('show')) doCalculate();
+  });
+
+  /* ── INSPECTION RESTRICTIONS ── */
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+
+  document.addEventListener('keydown', function(e) {
+    var k = e.key, ctrl = e.ctrlKey || e.metaKey, shift = e.shiftKey;
+    if (k === 'F12') { e.preventDefault(); return false; }
+    if (ctrl && shift && ('IJCijc'.indexOf(k) !== -1)) { e.preventDefault(); return false; }
+    if (ctrl && (k === 'U' || k === 'u')) {
+      e.preventDefault();
+      var pw = prompt('\uD83D\uDD12 Admin Access Required\n\nEnter admin password to view source:');
+      if (pw === 'AB34') { window.open('view-source:' + window.location.href, '_blank'); }
+      else if (pw !== null) { alert('\u274C Incorrect password.'); }
+      return false;
+    }
+  });
+
+
+
+})();
+</script>
+</body>
+</html>
